@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dice Roller</title>
+  <style>
+    :root{font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif}
+    html,body{height:100%;margin:0}
+    body{display:flex;align-items:center;justify-content:center;background:#f7f7f7}
+    .roller{background:white;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.08);text-align:center;min-width:220px}
+    #die{font-size:6rem;line-height:1;margin-bottom:10px;user-select:none}
+    #roll{padding:8px 16px;font-size:1rem;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+    #roll:active{transform:translateY(1px)}
+    .footer{font-size:0.85rem;color:#666;margin-top:10px}
+    .small{font-size:0.8rem;color:#888;margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="roller" role="application" aria-label="dice roller widget">
+    <div id="die" aria-live="polite" aria-atomic="true">⚀</div>
+    <button id="roll" aria-label="Roll the dice">Roll</button>
+    <div class="small">Spacebar also rolls</div>
+    <div class="footer">Press roll to generate 1 to 6</div>
+  </div>
+
+  <script>
+    (function(){
+      const faces = ['\u2680','\u2681','\u2682','\u2683','\u2684','\u2685']; // ⚀ - ⚅
+      const die = document.getElementById('die');
+      const btn = document.getElementById('roll');
+
+      function animateRoll(finalIndex){
+        let i = 0;
+        const frames = 12;
+        const it = setInterval(() => {
+          die.textContent = faces[Math.floor(Math.random()*faces.length)];
+          i++;
+          if(i > frames){
+            clearInterval(it);
+            die.textContent = faces[finalIndex];
+          }
+        }, 35);
+      }
+
+      function rollOnce(){
+        const result = Math.floor(Math.random()*6); // 0-5
+        animateRoll(result);
+      }
+
+      btn.addEventListener('click', rollOnce);
+
+      document.addEventListener('keydown', function(e){
+        if(e.code === 'Space'){
+          e.preventDefault();
+          rollOnce();
+        }
+      });
+
+      // make sure it's accessible by keyboard
+      btn.tabIndex = 0;
+    })();
+  </script>
+</body>
+</html>
